@@ -4,6 +4,8 @@ In this repository we are hosting printer drivers which are not maintained any m
 
 If we discover in some form that a printer driver is not maintained any more by its original author, ideally they told it to us, but also in case of being abandoned and especially their web site having gone away, we add the source code of that driver to this repository, in a directory named by the driver's name. We apply the patches of the Debian package of the driver to it, as these are usually adapting the code to the current compilers and systems, fixing bugs, and sometimes even adding extra printer models.
 
+We also support drivers which are still maintained by their original authors, if this makes it easier to integrate them into distributions or packages. For these we do not hold the source code, but only the common distribution patches and the build instructions. See the [contribution guidelines](CONTRIBUTING.md#drivers-which-are-still-maintained).
+
 ## License
 
 All the drivers collected here are free software, but they are published under different licenses. See the license information in each driver's subdirectory.
@@ -139,3 +141,11 @@ Printer driver for **Apple StyleWriter and Color StyleWriter**
 **Version:** 0.9.9
 
 Driver for Apple StyleWriter printers (StyleWriter I, II, III, 1200 and Color StyleWriter 1500, 2200, 2400, 2500), with optional AppleTalk support. Preserved from the original release, taken from the Wayback Machine; it does not compile with current gcc without changes.
+
+### hplip
+
+Patches and build instructions for **HPLIP, HP's driver package for its printers, multi-function devices and scanners**
+
+**Version:** 3.26.10
+
+HPLIP is still maintained by HP, so its source code is not included here. This entry holds the common patch set of the distributions, based on Debian's, and a script which prepares the original source for building and removes HP's proprietary files from it.

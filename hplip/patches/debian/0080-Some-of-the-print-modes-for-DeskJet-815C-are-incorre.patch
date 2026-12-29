@@ -1,0 +1,62 @@
+From: Thorsten Alteholz <debian@alteholz.de>
+Date: Sat, 2 Apr 2022 19:14:43 +0200
+Subject: Some of the print modes for DeskJet 815C are incorrectly defined
+
+---
+ prnt/drv/hpcups.drv.in        | 2 +-
+ prnt/hpcups/dj8x5PrintModes.h | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/prnt/drv/hpcups.drv.in b/prnt/drv/hpcups.drv.in
+index 42be60a..dd4e6ae 100644
+--- a/prnt/drv/hpcups.drv.in
++++ b/prnt/drv/hpcups.drv.in
+@@ -22571,7 +22571,7 @@ Group "RLT/HP Real Life Technologies"
+     Choice "DraftRGB/Draft Color" "<</cupsColorSpace 1/cupsBitsPerColor 8/cupsRowStep 0/OutputType(-1)/cupsString0(PlainDraftColor)/HWResolution[300 300]>>setpagedevice"
+     Choice "DraftGray/Draft Grayscale" "<</cupsColorSpace 1/cupsBitsPerColor 8/cupsRowStep 2/OutputType(-1)/cupsString0(PlainDraftGrayK)/HWResolution[300 300]>>setpagedevice"
+     //Choice "BestGray/Best Grayscale" "<</cupsColorSpace 1/cupsBitsPerColor 8/cupsRowStep 2/cupsCompression 2/HWResolution[600 600]>>setpagedevice"  // black only
+-    Choice "Photo/High-Resolution Photo" "<</cupsColorSpace 1/cupsBitsPerColor 8/cupsRowStep 0/OutputType(2)/cupsString0(PhotoBestColor)/HWResolution[600 600]>>setpagedevice"
++    Choice "Photo/High-Resolution Photo" "<</cupsColorSpace 1/cupsBitsPerColor 8/cupsRowStep 0/OutputType(1)/cupsString0(PhotoBestColor)/HWResolution[600 600]>>setpagedevice"
+ 
+   // Constraints
+   UIConstraints "*MediaType Glossy *OutputMode DraftGray"
+diff --git a/prnt/hpcups/dj8x5PrintModes.h b/prnt/hpcups/dj8x5PrintModes.h
+index 590ca3f..2bf0f26 100644
+--- a/prnt/hpcups/dj8x5PrintModes.h
++++ b/prnt/hpcups/dj8x5PrintModes.h
+@@ -21,7 +21,7 @@ PrintMode dj8x5PrintModes[] =
+         "PlainNormalColor",
+         {600, 300, 300, 300, 300, 300},
+         {600, 300, 300, 300, 300, 300},
+-        {1, 1, 1, 1, 1, 1}, 4, FED,
++        {1, 2, 2, 2, 2, 2}, 4, FED,
+         {ulMapDJ895_KCMY, NULL, NULL},
+         300, 300, true, HTBinary_open, HT300x3004level_open
+     },
+@@ -31,7 +31,7 @@ PrintMode dj8x5PrintModes[] =
+         {600, 300, 300, 300, 300, 300},
+         {1, 1, 1, 1, 1, 1}, 1, FED,
+         {ulMapGRAY_K_6x6x1, NULL, NULL},
+-        300, 300, false, HTBinary_open, HTBinary_open
++        600, 600, false, HTBinary_open, HTBinary_open
+     },
+     {
+         "PlainNormalCMY",
+@@ -47,7 +47,7 @@ PrintMode dj8x5PrintModes[] =
+         {600, 600, 600, 600, 600, 600},
+         {1, 2, 2, 2, 2, 2}, 4, FED,
+         {ulMapDJ895_HB_KCMY, NULL, NULL},
+-        300, 300, false, HTBinary_open, HT600x6004level895_open
++        600, 600, false, HTBinary_open, HT600x6004level895_open
+     },
+     {
+         "PhotoBestCMY",
+@@ -55,7 +55,7 @@ PrintMode dj8x5PrintModes[] =
+         {600, 600, 600, 600, 600, 600},
+         {1, 2, 2, 2, 2, 2}, 3, FED,
+         {ulMapDJ895_HB_KCMY, NULL, NULL},
+-        300, 300, false, HTBinary_open, HT600x6004level895_open
++        600, 600, false, HTBinary_open, HT600x6004level895_open
+     },
+     {
+         "PlainDraftCMY",

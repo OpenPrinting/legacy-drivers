@@ -1,0 +1,85 @@
+From: Didier Raboud <odyx@debian.org>
+Date: Sun, 16 Aug 2020 13:54:48 +0200
+Subject: Let IsChromeOS always return 0
+
+Closes: #940317
+---
+ common/utils.c | 65 ++--------------------------------------------------------
+ 1 file changed, 2 insertions(+), 63 deletions(-)
+
+diff --git a/common/utils.c b/common/utils.c
+index 8cdab0a..768c3b7 100644
+--- a/common/utils.c
++++ b/common/utils.c
+@@ -13,69 +13,8 @@ extern int errno;
+ 
+ unsigned char IsChromeOs(void)
+ {
+-    long file_size=0;
+-    int i=0;
+-  unsigned char ret_stat = 0;
+-    size_t bytes_read = 0;
+-    char *buf = NULL;
+-  char *ptr;
+-  char os_name[30]={0,};
+-
+-
+-  FILE *fptr = fopen("/etc/os-release","r");
+-  if(fptr == NULL)
+-    return ret_stat;
+-
+-    if (fseek(fptr,0,SEEK_END) != 0)
+-    {
+-        fclose(fptr);
+-        return ret_stat;
+-    }
+-  file_size = ftell(fptr);
+-    if (file_size <= 0)
+-    {
+-        fclose(fptr);
+-        return ret_stat;
+-    }
+-    if (fseek(fptr,0,SEEK_SET) != 0)
+-    {
+-        fclose(fptr);
+-        return ret_stat;
+-    }
+-
+-    buf = (char *)malloc((size_t)file_size + 1);
+-    if (buf == NULL)
+-    {
+-        fclose(fptr);
+-        return ret_stat;
+-    }
+-
+-    bytes_read = fread(buf, 1, (size_t)file_size, fptr);
+-    buf[bytes_read] = '\0';
+-
+-  ptr=strstr(buf,"NAME");
+-  if(ptr != NULL)
+-  {
+-    ptr = ptr + 5;
+-        while(*ptr!='\n'&&*ptr!='\0' && i < (int)(sizeof(os_name) - 1))
+-    {
+-      os_name[i]=*ptr;
+-      ptr++;i++;
+-    }
+-        os_name[i] = '\0';
+-    if(strcasestr(os_name,"chrome os")!=NULL)
+-      ret_stat = 1;
+-    else
+-      ret_stat = 0;
+-
+-  }
+-  
+-  fclose(fptr);
+-  free(buf);
+-
+-  return ret_stat;
+-
+-
++  // Debian-derivatives are not ChromeOS.
++  return 0;
+ }
+ 
+ static int GetPair(char *buf, int buf_len, char *key, char *value, char **tail)

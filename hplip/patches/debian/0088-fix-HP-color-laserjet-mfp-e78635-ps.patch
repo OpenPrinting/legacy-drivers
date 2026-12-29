@@ -1,0 +1,64 @@
+From: Thorsten Alteholz <debian@alteholz.de>
+Date: Fri, 5 Jun 2026 19:41:16 +0200
+Subject: fix HP color laserjet mfp e78635-ps
+
+---
+ prnt/ps/hp-color_laserjet_mfp_e78635-ps.ppd | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/prnt/ps/hp-color_laserjet_mfp_e78635-ps.ppd b/prnt/ps/hp-color_laserjet_mfp_e78635-ps.ppd
+index f4df7bc..2795dee 100644
+--- a/prnt/ps/hp-color_laserjet_mfp_e78635-ps.ppd
++++ b/prnt/ps/hp-color_laserjet_mfp_e78635-ps.ppd
+@@ -355,7 +355,7 @@
+ 	} if"
+ *End
+ *HPInsertOrientation ReverseLandscape: "
+-	currentpagedevice /MediaProcessing known { 
++	currentpagedevice /MediaProcessing known {
+ 		<< /MediaProcessingDetails << /Type 8 /ImageOrientation 3>>
+ 		>> setpagedevice
+ 	} if"
+@@ -786,10 +786,6 @@
+ *HPGuidePageExtraTumble: True
+ *HPManualFeedPrintsOnBottom: True
+ *HPOneCopyOfGuidePage: True
+-@PJL SET HOLDTYPE = PRIVATE"
+-*End
+-@PJL SET HOLDTYPE = PRIVATE"
+-*End
+ *HPCustomJobName Title/Job Name: ""
+ *HPCustomJobName Range: "1 15"
+ *HPCustomJobName Type: "string"
+@@ -1126,13 +1122,13 @@
+ *AlternativeLetterheadMode True/On: ""
+ *AlternativeLetterheadMode False/Off: ""
+ *CloseUI: *AlternativeLetterheadMode
+-*OpenUI *HPPJLPrintQuality/Print Quality: PickOne
++*JCLOpenUI *HPPJLPrintQuality/Print Quality: PickOne
+ *OrderDependency: 5 AnySetup *HPPJLPrintQuality
+ *DefaultHPPJLPrintQuality: Normal
+ *HPPJLPrintQuality Normal/Normal: "@PJL SET PRINTQUALITY=NORMAL<0A>"
+ *HPPJLPrintQuality FineLines/Fine Lines: "@PJL SET PRINTQUALITY=MAX<0A>"
+ *HPPJLPrintQuality QuickView/Quick View: "@PJL SET PRINTQUALITY=DRAFT<0A>"
+-*CloseUI: *HPPJLPrintQuality
++*JCLCloseUI: *HPPJLPrintQuality
+ *CloseGroup: HPPaperQuality
+ *OpenGroup: HPColorOptions/Color
+ *OpenUI *HPEasyColor/HP EasyColor: Boolean
+@@ -1141,13 +1137,13 @@
+ *HPEasyColor True/On: ""
+ *HPEasyColor False/Off: ""
+ *CloseUI: *HPEasyColor
+-*OpenUI *HPPJLColorAsGray/Print in Grayscale: PickOne
++*JCLOpenUI *HPPJLColorAsGray/Print in Grayscale: PickOne
+ *OrderDependency: 20 AnySetup *HPPJLColorAsGray
+ *DefaultHPPJLColorAsGray: None
+ *HPPJLColorAsGray None/Off: ""
+ *HPPJLColorAsGray BlackInkOnly/Black Only: ""
+ *HPPJLColorAsGray HighQuality/High Quality CMYK Grayscale: ""
+-*CloseUI: *HPPJLColorAsGray
++*JCLCloseUI: *HPPJLColorAsGray
+ *OpenUI *HPCMYKInks/CMYK Color: PickOne
+ *OrderDependency: 110 AnySetup *HPCMYKInks
+ *DefaultHPCMYKInks: PrinterDefault
