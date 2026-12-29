@@ -588,6 +588,30 @@ The pull request should allow a maintainer to understand:
 
 ---
 
+# Drivers which are still maintained
+
+A driver which is still maintained upstream can also get an entry here, if this makes it easier to integrate the driver into distributions or packages. An example is a driver for which several distributions maintain the same patches. See [`hplip`](hplip/README.md).
+
+The rules above apply with these differences:
+
+- **Do not add the original source.** Give the version, the download link and the SHA256 checksum in the `README.md` instead.
+- Explain why the driver needs an entry here although it is maintained.
+- Keep the patches in `patches/`, separated by origin, and document their order.
+- Send patches to the upstream project if it accepts them.
+- When a new upstream version is released, update the entry and remove the patches which are not needed any more.
+
+## Proprietary files
+
+**Never add proprietary files to this repository.** This applies to all drivers, and includes plugins, firmware, closed-source libraries, non-free PPD files and non-free ICC profiles.
+
+Some upstream archives contain such files although the driver is described as free software. In this case:
+
+- List the files in the `README.md` and explain why they have to be removed.
+- Provide a script or commands to remove them before building.
+- Check that the driver still builds and works without them.
+
+---
+
 # Example investigation
 
 Suppose you find an old archive:
