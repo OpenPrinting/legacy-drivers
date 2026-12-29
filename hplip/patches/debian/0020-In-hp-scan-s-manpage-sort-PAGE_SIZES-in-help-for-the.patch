@@ -1,0 +1,22 @@
+From: Didier Raboud <odyx@debian.org>
+Date: Fri, 22 Jul 2016 09:33:07 +0200
+Subject: In hp-scan's manpage, sort PAGE_SIZES in help,
+ for the manpage to be reproducibly created
+
+---
+ scan.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/scan.py b/scan.py
+index 1509b3a..01bd589 100755
+--- a/scan.py
++++ b/scan.py
+@@ -320,7 +320,7 @@ try:
+         ("", "Coordinates are relative to the upper left corner of the scan area.", "option", False),
+         ("", "Units are specified by -t/--units (default is 'mm').", "option", False),
+         ("Specify the scan area based on a paper size:", "--size=<paper size name>", "option", False),
+-        ("", "where <paper size name> is one of: %s" % ', '.join(list(PAGE_SIZES.keys())), "option", False),
++        ("", "where <paper size name> is one of: %s" % ', '.join(sorted(list(PAGE_SIZES.keys()))), "option", False),
+         ("Crop out edges from the scan area:", "--edge_erase_value=<border crop value in inch>", "option", False),
+         ("", "where <border crop value in inch> is in range of: [0-1]inch", "option", False),
+         utils.USAGE_SPACE,
